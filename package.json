@@ -1,0 +1,33 @@
+{
+  "name": "shotlift",
+  "description": "Turn a screenshot of the current tab into a clean, framed image in one click.",
+  "private": true,
+  "license": "MIT",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wxt",
+    "build": "wxt build",
+    "build:dev": "wxt build --mode development",
+    "zip": "wxt zip",
+    "icons": "node scripts/icons.mjs",
+    "compile": "tsc --noEmit",
+    "test": "bun test",
+    "e2e": "node e2e/run.mjs",
+    "postinstall": "wxt prepare"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "spawn-sync"
+    ]
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "playwright-core": "^1.50.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "wxt": "^0.21.5"
+  }
+}

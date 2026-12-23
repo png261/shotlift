@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShotLift promo</title>
+<style>
+  #sl { position:absolute; left:0; top:0; width:1920px; height:1080px; transform-origin:0 0; overflow:hidden;
+    font-family:system-ui,-apple-system,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif; color:#2a1420;
+    -webkit-font-smoothing:antialiased; }
+  #sl * { box-sizing:border-box; }
+  .bg, .blob, .scene { position:absolute; }
+  .bg { inset:0; }
+  .blob { border-radius:50%; filter:blur(100px); }
+  .scene { inset:0; display:none; transform-origin:50% 50%; }
+  .abs { position:absolute; }
+  .mono { font-family:"SF Mono",ui-monospace,Menlo,Monaco,monospace; }
+  .h { font-weight:750; letter-spacing:-0.036em; line-height:1.04; white-space:nowrap; }
+  .sub { font-weight:500; color:#7a5a64; letter-spacing:-0.01em; white-space:nowrap; }
+  .grad { background:linear-gradient(120deg,#f43f5e,#f97316); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card { background:#fff; border:1.5px solid #f1e2e0; border-radius:28px; box-shadow:0 30px 70px -30px rgba(120,40,40,.30), 0 2px 6px rgba(42,20,32,.04); }
+  .key { display:inline-flex; align-items:center; justify-content:center; background:#fff; border:1.5px solid #ead6d6; border-bottom-width:5px; border-radius:16px; font-weight:650; color:#2a1420; }
+  .shot { display:block; border-radius:18px; box-shadow:0 50px 110px -40px rgba(120,40,40,.55), 0 0 0 1.5px rgba(42,20,32,.08); }
+  .chip { display:inline-flex; align-items:center; height:64px; padding:0 28px; border-radius:32px; font-size:30px; font-weight:650; letter-spacing:-0.015em; white-space:nowrap; background:#fff; border:1.5px solid #ead6d6; color:#7a5a64; }
+  .flag { display:inline-flex; align-items:center; gap:14px; height:66px; padding:0 26px 0 22px; border-radius:33px; font-size:30px; font-weight:650; white-space:nowrap; background:#fff; color:#c0271f; border:1.5px solid #f3c4c0; box-shadow:0 18px 40px -18px rgba(120,40,40,.4); }
+  .flag i { width:16px; height:16px; border-radius:50%; background:#e5484d; display:block; }
+  .check { width:52px; height:52px; border-radius:50%; background:#17a34a; display:flex; align-items:center; justify-content:center; flex:none; }
+  .pline { display:flex; align-items:center; gap:24px; font-size:46px; font-weight:600; letter-spacing:-0.025em; color:#fff; white-space:nowrap; }
+  .tier { padding:44px 48px; }
+  .tname { font-size:44px; font-weight:750; letter-spacing:-0.03em; }
+  .tprice { font-size:30px; font-weight:600; color:#7a5a64; white-space:nowrap; }
+  .item { display:flex; align-items:center; gap:20px; font-size:36px; font-weight:600; letter-spacing:-0.02em; white-space:nowrap; height:74px; }
+  .tick { width:40px; height:40px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center; background:#f3e4e4; }
+  .tick.hot { background:linear-gradient(120deg,#f43f5e,#f97316); }
+  #cap { position:absolute; left:0; width:1920px; top:952px; display:flex; justify-content:center; }
+  #capin { height:68px; padding:0 34px; border-radius:20px; display:flex; align-items:center; font-size:34px; font-weight:600; letter-spacing:-0.012em; white-space:nowrap; color:#fff; background:rgba(26,12,18,.86); box-shadow:0 14px 34px -14px rgba(26,12,18,.6); }
+</style>
+</head>
+<body>
+<script type="module">
+import { ExplainerStage } from "/core/runtime/stage.js";
+
+// ---------- timeline (scene starts follow the recorded voiceover lines) ----------
+const S = [0, 4.8, 10.8, 16.9, 20.8, 24.0, 33.0, 38.5];
+const DUR = S[7];
+const CUES = [{"start":0.4,"end":2.347,"text":"Raw screenshots look unfinished."},{"start":2.387,"end":4.37,"text":"Hard edges, no breathing room."},{"start":5.1,"end":7.185,"text":"ShotLift fixes that in one click."},{"start":7.225,"end":10.35,"text":"It captures the tab and opens it, ready to frame."},{"start":11.1,"end":12.323,"text":"Pick a background."},{"start":12.363,"end":14.285,"text":"Add padding, rounded corners,"},{"start":14.325,"end":16.42,"text":"a shadow, even a browser frame."},{"start":17.2,"end":20.28,"text":"Then copy it, or download it at full resolution."},{"start":21.1,"end":23.25,"text":"Your screenshot never leaves your browser."},{"start":24.3,"end":25.247,"text":"It's free."},{"start":25.287,"end":28.085,"text":"Pro adds more backgrounds, custom gradients,"},{"start":28.125,"end":30.335,"text":"saved presets, and no watermark,"},{"start":30.375,"end":32.19,"text":"for nine dollars, once."},{"start":33.3,"end":34.297,"text":"ShotLift."},{"start":34.337,"end":36.05,"text":"Free on the Chrome Web Store."}];
+const ev = (t, sfx, gain = 0.45, pan = 0) => ({ t, sfx, gain, pan });
+const st = new ExplainerStage({
+  id: "shotlift-promo", title: "ShotLift - Make every screenshot look finished", duration: DUR, fps: 30, bg: "#fff8f4",
+  chapters: [], captions: [],
+  events: [
+    ev(2.35,"pop",.4,-.4), ev(3.3,"pop",.4,.4),
+    ev(4.75,"whoosh",.35), ev(6.5,"click",.6,.3), ev(6.6,"pop",.45,.3), ev(9.0,"keystroke",.45,-.3), ev(9.25,"keystroke",.45,-.25), ev(9.5,"keystroke",.45,-.2),
+    ev(10.75,"whoosh",.35), ev(11.4,"data_tick",.45), ev(12.6,"data_tick",.45), ev(13.3,"data_tick",.45), ev(14.35,"data_tick",.45), ev(15.4,"data_tick",.45),
+    ev(16.85,"whoosh",.35), ev(17.55,"click",.5,.3), ev(17.65,"pop",.4,.3), ev(18.5,"click",.5,.3), ev(19.2,"chime",.38),
+    ev(20.75,"whoosh",.35), ev(21.7,"pop",.4,-.3), ev(22.25,"pop",.4,-.3), ev(22.8,"pop",.4,-.3),
+    ev(23.95,"whoosh",.35), ev(26.0,"pop",.4,.3), ev(27.2,"pop",.4,.3), ev(28.15,"pop",.4,.3), ev(29.4,"pop",.4,.3), ev(30.5,"chime",.42),
+    ev(32.95,"whoosh",.35), ev(33.4,"pop",.45), ev(34.4,"chime",.45),
+  ],
+});
+st.meta.bgm = "bento_warm";
+
+// ---------- helpers (pure functions of t) ----------
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, k) => a + (b - a) * k;
+const outCubic = x => 1 - Math.pow(1 - clamp(x), 3);
+const inOut = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
+const back = x => { x = clamp(x); const c = 1.70158; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const P = (t, at, d = 0.5) => clamp((t - at) / d);
+const mix = (c1, c2, k) => { const h = c => [1,3,5].map(i => parseInt(c.slice(i,i+2),16)); const a = h(c1), b = h(c2);
+  return "rgb(" + a.map((v,i) => Math.round(lerp(v,b[i],k))).join(",") + ")"; };
+const rise = (el, k, dy = 34) => { const e = outCubic(k); el.style.opacity = e.toFixed(3); el.style.transform = "translateY(" + ((1-e)*dy).toFixed(2) + "px)"; };
+const popIn = (el, k, extra = "") => { el.style.opacity = outCubic(k*2.2).toFixed(3); el.style.transform = extra + " scale(" + lerp(.6,1,back(k)).toFixed(4) + ")"; };
+
+const LOGO = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="GID" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#GID)"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34 52V42a8 8 0 0 1 8-8h10"/><path d="M76 34h10a8 8 0 0 1 8 8v10"/><path d="M94 76v10a8 8 0 0 1-8 8H76"/><path d="M52 94H42a8 8 0 0 1-8-8V76"/></g><rect x="51" y="51" width="26" height="26" rx="7" fill="#fff"/></svg>';
+let gid = 0; const logo = () => LOGO.replaceAll("GID", "lg" + (gid++));
+const TICK = (s=28,c="#fff") => '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="'+c+'" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const STEPS = ["step-0-plain", "step-1-background", "step-2-corners", "step-3-shadow", "step-4-frame"];
+const CHIPS = ["Background", "Padding", "Corners", "Shadow", "Frame"];
+const FREE = ["4 backgrounds", "Padding, corners, shadow", "Browser frame, 4 ratios", "Small ShotLift mark"];
+const PRO = ["12 more backgrounds", "Custom gradients", "Saved presets", "No watermark"];
+
+const root = document.createElement("div"); root.id = "sl";
+root.innerHTML = `
+<div class="bg" id="bg"></div>
+<div class="blob" id="b1" style="width:900px;height:900px;background:#f43f5e;"></div>
+<div class="blob" id="b2" style="width:820px;height:820px;background:#f97316;"></div>
+
+<!-- 1 · the problem -->
+<div class="scene" id="s0">
+  <div class="abs h" id="s0h" style="left:0;width:1920px;top:96px;text-align:center;font-size:84px;"><span data-rc="headline">Raw screenshots look unfinished.</span></div>
+  <div class="abs" id="s0box" style="left:520px;top:290px;width:880px;height:550px;">
+    <img src="assets/source-app.png" style="display:block;width:880px;height:550px;box-shadow:0 0 0 2px #d9c9c9;">
+    <svg class="abs" id="s0marks" width="940" height="610" viewBox="0 0 940 610" style="left:-30px;top:-30px;" fill="none" stroke="#e5484d" stroke-width="5" stroke-linecap="round">
+      <path d="M10 70V10h60"/><path d="M870 10h60v60"/><path d="M930 540v60h-60"/><path d="M70 600H10v-60"/>
+    </svg>
+  </div>
+  <div class="abs flag" id="s0f1" style="left:176px;top:420px;"><i></i><span data-rc="label">Hard edges</span></div>
+  <div class="abs flag" id="s0f2" style="left:1446px;top:640px;"><i></i><span data-rc="label">No breathing room</span></div>
+</div>
+
+<!-- 2 · one click -->
+<div class="scene" id="s1">
+  <div class="abs" id="s1brand" style="left:120px;top:250px;display:flex;align-items:center;gap:20px;">
+    <div style="width:68px;height:68px;">LOGO_A</div><div data-rc="brand" style="font-size:40px;font-weight:650;letter-spacing:-0.02em;">ShotLift</div>
+  </div>
+  <div class="abs h" id="s1h1" data-rc="headline" style="left:114px;top:360px;font-size:138px;">One click.</div>
+  <div class="abs h grad" id="s1h2" data-rc="headline" style="left:114px;top:514px;font-size:138px;padding-right:12px;">Framed.</div>
+  <div class="abs" style="left:120px;top:740px;display:flex;align-items:center;gap:18px;">
+    <div class="sub" id="s1or" data-rc="sub" style="font-size:34px;margin-right:8px;">Or press</div>
+    <div class="key" id="kA" data-rc="key" style="height:80px;padding:0 26px;font-size:32px;">Alt</div>
+    <div class="key" id="kS" data-rc="key" style="height:80px;padding:0 26px;font-size:32px;">Shift</div>
+    <div class="key" id="kC" data-rc="key" style="height:80px;width:80px;font-size:32px;">S</div>
+  </div>
+  <div class="abs card" id="tbar" style="left:1250px;top:70px;width:560px;height:66px;border-radius:20px;display:flex;align-items:center;padding:0 14px;gap:14px;">
+    <div class="mono" style="flex:1;height:40px;border-radius:20px;background:#f8efee;color:#7a5a64;font-size:20px;display:flex;align-items:center;padding:0 20px;">app.example.com/overview</div>
+    <div id="tbicon" style="width:42px;height:42px;border-radius:12px;">LOGO_B</div>
+  </div>
+  <div class="abs" id="ring" style="left:1767px;top:103px;width:0;height:0;"><div id="ringc" style="position:absolute;border:3px solid #f43f5e;border-radius:50%;"></div></div>
+  <img class="abs shot" id="shot1" src="assets/editor-light.png" style="left:780px;top:170px;width:1040px;height:650px;transform-origin:95% 0%;">
+  <svg class="abs" id="cursor" width="44" height="44" viewBox="0 0 24 24" style="left:0;top:0;filter:drop-shadow(0 4px 6px rgba(42,20,32,.35));"><path d="M5 3l13 8-5.6 1.4L15.6 19l-2.7 1.2-3.1-6.5L5 17z" fill="#2a1420" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+</div>
+
+<!-- 3 · the controls -->
+<div class="scene" id="s2">
+  <div class="abs card" id="s2panel" style="left:120px;top:110px;width:444px;height:790px;overflow:hidden;border-radius:26px;">
+    <img src="assets/panel-free-light.png" style="display:block;width:440px;">
+    <div class="abs" id="hl" style="left:10px;width:422px;border-radius:16px;border:3px solid #f43f5e;background:rgba(244,63,94,.07);"></div>
+  </div>
+  <div class="abs h" id="s2h" data-rc="headline" style="left:660px;top:92px;font-size:76px;">Frame it <span class="grad" style="padding-right:8px;">your way.</span></div>
+  <div class="abs" id="s2chips" style="left:660px;top:206px;display:flex;gap:14px;">CHIPS</div>
+  <div class="abs" id="s2stage" style="left:780px;top:300px;width:900px;height:632px;filter:drop-shadow(0 34px 44px rgba(120,40,40,.32));">
+    <div class="abs" id="s2zoom" style="inset:0;overflow:hidden;border-radius:10px;"><div class="abs" id="s2inner" style="inset:0;transform-origin:50% 50%;">STEPS</div></div>
+  </div>
+</div>
+
+<!-- 4 · export -->
+<div class="scene" id="s3">
+  <div class="abs h" id="s3h1" data-rc="headline" style="left:114px;top:290px;font-size:128px;">Copy it.</div>
+  <div class="abs h grad" id="s3h2" data-rc="headline" style="left:114px;top:432px;font-size:128px;padding-right:12px;">Or download it.</div>
+  <div class="abs sub" id="s3sub" data-rc="sub" style="left:120px;top:620px;font-size:42px;">At full resolution.</div>
+  <img class="abs shot" id="s3img" src="assets/export-sunrise.png" style="left:1010px;top:230px;width:800px;height:562px;border-radius:12px;">
+  <div class="abs" id="s3ok" style="left:1040px;top:176px;height:76px;padding:0 30px 0 16px;border-radius:38px;background:#fff;display:flex;align-items:center;gap:16px;box-shadow:0 20px 44px -16px rgba(20,90,50,.45), 0 0 0 1.5px rgba(23,163,74,.3);">
+    <div class="check" style="width:46px;height:46px;">TICK</div><div data-rc="label" style="font-size:32px;font-weight:650;color:#0f7a3d;white-space:nowrap;">Copied to clipboard</div>
+  </div>
+  <div class="abs mono" id="s3file" style="left:1326px;top:760px;height:76px;padding:0 30px;border-radius:20px;background:#fff;display:flex;align-items:center;font-size:28px;font-weight:600;color:#2a1420;white-space:nowrap;box-shadow:0 20px 44px -16px rgba(120,40,40,.45), 0 0 0 1.5px rgba(42,20,32,.1);"><span data-rc="label">PNG · 1670 × 1173 px</span></div>
+</div>
+
+<!-- 5 · private (dark) -->
+<div class="scene" id="s4">
+  <div class="abs h" id="s4h" data-rc="headline" style="left:114px;top:200px;font-size:92px;color:#fff;line-height:1.08;">It never leaves<br>your browser.</div>
+  <div class="abs" style="left:120px;top:470px;display:flex;flex-direction:column;gap:30px;">
+    <div class="pline" id="p0"><div class="check">TICK</div><div data-rc="label">No upload</div></div>
+    <div class="pline" id="p1"><div class="check">TICK</div><div data-rc="label">No account</div></div>
+    <div class="pline" id="p2"><div class="check">TICK</div><div data-rc="label">No analytics</div></div>
+  </div>
+  <img class="abs shot" id="shotD" src="assets/editor-dark.png" style="left:900px;top:190px;width:960px;height:600px;box-shadow:0 60px 120px -30px rgba(0,0,0,.8), 0 0 0 1.5px rgba(255,255,255,.14);">
+</div>
+
+<!-- 6 · free and pro -->
+<div class="scene" id="s5">
+  <div class="abs h" id="s5h" style="left:0;width:1920px;top:80px;text-align:center;font-size:76px;"><span data-rc="headline">Free. <span class="grad" style="padding-right:8px;">Pro when you want more.</span></span></div>
+  <div class="abs card tier" id="tfree" style="left:200px;top:230px;width:720px;height:640px;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;"><div class="tname" data-rc="label">Free</div><div class="tprice" data-rc="sub">$0</div></div>
+    <div style="margin-top:34px;">FREEITEMS</div>
+  </div>
+  <div class="abs card tier" id="tpro" style="left:1000px;top:230px;width:720px;height:640px;border:3px solid #f6694a;box-shadow:0 40px 90px -30px rgba(244,63,94,.5);">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;"><div class="tname grad" data-rc="label" style="padding-right:6px;">Pro</div><div class="tprice" id="pprice" data-rc="sub" style="color:#2a1420;font-size:40px;font-weight:750;transform-origin:100% 60%;">$9 once</div></div>
+    <div style="margin-top:34px;">PROITEMS</div>
+    <div class="abs" id="pthumbs" style="left:48px;top:476px;display:flex;gap:16px;">
+      <img src="assets/export-pro-aurora.png" style="width:196px;height:138px;border-radius:8px;display:block;">
+      <img src="assets/export-pro-dusk.png" style="width:196px;height:138px;border-radius:8px;display:block;">
+      <img src="assets/export-pro-peach.png" style="width:196px;height:138px;border-radius:8px;display:block;">
+    </div>
+  </div>
+</div>
+
+<!-- 7 · logo and call to action -->
+<div class="scene" id="s6">
+  <div class="abs" id="s6logo" style="left:870px;top:130px;width:180px;height:180px;filter:drop-shadow(0 30px 40px rgba(244,63,94,.35));">LOGO_C</div>
+  <div class="abs h" id="s6name" style="left:0;width:1920px;top:340px;text-align:center;font-size:140px;"><span data-rc="headline">ShotLift</span></div>
+  <div class="abs sub" id="s6tag" style="left:0;width:1920px;top:510px;text-align:center;font-size:48px;color:#5a3a44;"><span data-rc="sub">Make every screenshot look finished.</span></div>
+  <div class="abs" id="s6btnw" style="left:0;width:1920px;top:640px;display:flex;justify-content:center;">
+    <div id="s6btn" data-rc="cta" style="height:112px;padding:0 64px;border-radius:56px;background:linear-gradient(120deg,#f43f5e,#f97316);color:#fff;font-size:44px;font-weight:650;letter-spacing:-0.02em;display:flex;align-items:center;white-space:nowrap;box-shadow:0 30px 60px -20px rgba(244,63,94,.6);">Free on the Chrome Web Store</div>
+  </div>
+  <div class="abs mono" id="s6url" style="left:0;width:1920px;top:806px;text-align:center;font-size:32px;color:#7a5a64;"><span data-rc="sub">png261.github.io/shotlift</span></div>
+</div>
+
+<div id="cap"><div id="capin" data-rc="caption"></div></div>
+`;
+
+const chipsHtml = CHIPS.map((c, i) => '<div class="chip" id="ch' + i + '" data-rc="chip">' + c + '</div>').join("");
+const stepsHtml = STEPS.map((s, i) => {
+  const h = i === 0 ? 562.5 : i === 4 ? 632 : 609, wd = i === 0 ? 776 : 900;   // every step shows the screenshot itself at the same size
+  return '<img class="abs" id="sp' + i + '" src="assets/' + s + '.png" style="left:' + ((900 - wd) / 2) + 'px;top:' + ((632 - h) / 2) + 'px;width:' + wd + 'px;height:' + h + 'px;display:block;">';
+}).join("");
+const items = (list, id, hot) => list.map((x, i) => '<div class="item" id="' + id + i + '"><div class="tick' + (hot ? ' hot' : '') + '">' + TICK(22, hot ? "#fff" : "#7a5a64") + '</div><div data-rc="label">' + x + '</div></div>').join("");
+root.innerHTML = root.innerHTML.replace("CHIPS", chipsHtml).replace("STEPS", stepsHtml).replace("FREEITEMS", items(FREE, "fi", false)).replace("PROITEMS", items(PRO, "pi", true))
+  .replace("LOGO_A", logo()).replace("LOGO_B", logo()).replace("LOGO_C", logo()).replaceAll("TICK", TICK());
+st.domLayer.appendChild(root);
+const $ = id => root.querySelector("#" + id);
+const scenes = [0,1,2,3,4,5,6].map(i => $("s" + i));
+
+function sceneAlpha(i, t) {
+  const a = S[i], b = S[i+1];
+  if (t < a || t >= b) return 0;
+  const fin = outCubic((t - a) / 0.5);
+  const fout = i === 6 ? 1 : outCubic((b - t) / 0.32);
+  return Math.min(fin, fout);
+}
+
+st.start(t => {
+  // fit the fixed 1920x1080 composition (16:9 native; letter-fit if previewed in portrait)
+  const fit = Math.min(st.W / 1920, st.H / 1080);
+  root.style.transform = "translate(" + ((st.W - 1920*fit)/2) + "px," + ((st.H - 1080*fit)/2) + "px) scale(" + fit + ")";
+
+  // background: warm light, dipping to ink for the privacy act
+  const dark = inOut(P(t, S[4] - 0.3, 0.6)) - inOut(P(t, S[5] - 0.3, 0.6));
+  $("bg").style.background = mix("#fff8f4", "#170d14", dark);
+  const b1 = $("b1"), b2 = $("b2");
+  b1.style.opacity = lerp(0.15, 0.32, dark); b2.style.opacity = lerp(0.16, 0.28, dark);
+  b1.style.left = (-260 + 90*Math.sin(t*0.21)) + "px"; b1.style.top = (-380 + 60*Math.cos(t*0.17)) + "px";
+  b2.style.left = (1330 + 80*Math.cos(t*0.19)) + "px"; b2.style.top = (560 + 70*Math.sin(t*0.23)) + "px";
+
+  scenes.forEach((el, i) => {
+    const a = sceneAlpha(i, t);
+    if (a <= 0) { el.style.display = "none"; return; }
+    el.style.display = "block";
+    el.style.opacity = a.toFixed(3);
+    const k = (t - S[i]) / (S[i+1] - S[i]);
+    el.style.transform = "scale(" + (1 + 0.02 * k).toFixed(5) + ")";   // slow push-in so the frame breathes
+  });
+
+  // captions
+  const cue = CUES.find(c => t >= c.start && t < c.end);
+  const cap = $("capin");
+  if (cue) {
+    cap.textContent = cue.text; cap.style.display = "flex";
+    cap.style.opacity = Math.min(outCubic((t - cue.start) / 0.18), outCubic((cue.end - t) / 0.18)).toFixed(3);
+  } else { cap.style.display = "none"; }
+  cap.style.boxShadow = dark > 0.5 ? "0 0 0 1.5px rgba(255,255,255,.22)" : "0 14px 34px -14px rgba(26,12,18,.6)";
+
+  // ---- scene 1: the problem ----
+  if (t < S[1]) {
+    rise($("s0h"), P(t, 0.1, 0.55));
+    rise($("s0box"), P(t, 0.25, 0.6), 30);
+    const m = P(t, 2.3, 0.35); $("s0marks").style.opacity = outCubic(m).toFixed(3);
+    $("s0marks").style.transform = "scale(" + lerp(1.06, 1, outCubic(m)).toFixed(4) + ")";
+    popIn($("s0f1"), P(t, 2.35, 0.4)); popIn($("s0f2"), P(t, 3.3, 0.4));
+  }
+
+  // ---- scene 2: one click ----
+  if (t >= S[1] && t < S[2]) {
+    const a = S[1];
+    rise($("s1brand"), P(t, a + 0.1, 0.5), 20);
+    rise($("s1h1"), P(t, 6.05, 0.5));
+    rise($("s1h2"), P(t, 6.95, 0.45));
+    rise($("tbar"), P(t, a + 0.1, 0.5), 20);
+    const g = inOut(P(t, a + 0.35, 1.2));
+    const cx = lerp(1380, 1760, g), cy = lerp(520, 104, g) - 60*Math.sin(Math.PI*g);
+    const press = 1 - 0.14 * Math.sin(Math.PI * P(t, 6.44, 0.22));
+    const cur = $("cursor"); cur.style.transform = "translate(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px) scale(" + press.toFixed(3) + ")";
+    cur.style.opacity = (1 - P(t, 7.3, 0.4)).toFixed(3);
+    $("tbicon").style.transform = "scale(" + (1 - 0.12*Math.sin(Math.PI*P(t, 6.46, 0.25))).toFixed(3) + ")";
+    const rk = P(t, 6.5, 0.6), rc = $("ringc"), rs = 20 + 90*outCubic(rk);
+    rc.style.width = rc.style.height = rs + "px"; rc.style.left = rc.style.top = (-rs/2) + "px";
+    rc.style.opacity = (rk > 0 && rk < 1) ? (0.7*(1-rk)).toFixed(3) : 0;
+    const sk = P(t, 6.58, 0.6), shot = $("shot1");
+    shot.style.opacity = outCubic(sk*2).toFixed(3);
+    shot.style.transform = "scale(" + lerp(.7, 1, back(sk)).toFixed(4) + ")";
+    rise($("s1or"), P(t, 8.6, 0.4), 16);
+    [["kA",9.0],["kS",9.25],["kC",9.5]].forEach(([id, at]) => {
+      const el = $(id), k = P(t, at - 0.05, 0.35), dn = Math.sin(Math.PI * P(t, at, 0.3));
+      el.style.opacity = outCubic(k*2).toFixed(3);
+      el.style.transform = "translateY(" + ((1-outCubic(k))*18 + dn*5).toFixed(2) + "px)";
+      const lit = clamp(P(t, at, 0.15));
+      el.style.borderColor = mix("#ead6d6", "#f43f5e", lit); el.style.color = mix("#2a1420", "#d92d4f", lit);
+    });
+  }
+
+  // ---- scene 3: the controls, one option at a time ----
+  if (t >= S[2] && t < S[3]) {
+    const a = S[2];
+    rise($("s2panel"), P(t, a + 0.15, 0.6), 40);
+    rise($("s2h"), P(t, a + 0.2, 0.55));
+    rise($("s2stage"), P(t, a + 0.3, 0.6), 30);
+    const at = [11.4, 12.6, 13.3, 14.35, 15.4];           // background, padding, corners, shadow, frame
+    const boxes = [[50,165],[268,70],[340,68],[408,68],[503,142]];
+    let pos = 0; for (let i = 1; i < 5; i++) pos += inOut(P(t, at[i] - 0.12, 0.3));
+    const i0 = Math.min(4, Math.floor(pos)), i1 = Math.min(4, i0 + 1), f = pos - i0;
+    const hl = $("hl"); hl.style.top = lerp(boxes[i0][0], boxes[i1][0], f) + "px"; hl.style.height = lerp(boxes[i0][1], boxes[i1][1], f) + "px";
+    hl.style.opacity = P(t, at[0] - 0.15, 0.3).toFixed(3);
+    CHIPS.forEach((_, i) => {
+      const el = $("ch" + i), lit = inOut(P(t, at[i] - 0.1, 0.3));
+      rise(el, P(t, a + 0.45 + i * 0.07, 0.4), 16);
+      el.style.color = mix("#7a5a64", "#ffffff", lit); el.style.borderColor = mix("#ead6d6", "#f55744", lit);
+      el.style.background = lit > 0.02 ? "linear-gradient(120deg," + mix("#ffffff", "#f43f5e", lit) + "," + mix("#ffffff", "#f97316", lit) + ")" : "#fff";
+    });
+    // image: plain -> background (zoomed in, so no padding yet) -> padding (zoom out) -> corners -> shadow -> frame
+    const stepAt = [0, 11.4, 13.3, 14.35, 15.4];
+    for (let i = 0; i < 5; i++) $("sp" + i).style.opacity = i === 0 ? 1 : inOut(P(t, stepAt[i] - 0.1, 0.35)).toFixed(3);
+    $("sp0").style.opacity = (1 - inOut(P(t, stepAt[1] + 0.25, 0.2))).toFixed(3);
+    const zoom = lerp(1.16, 1, inOut(P(t, 12.5, 0.6)));
+    $("s2inner").style.transform = "scale(" + zoom.toFixed(4) + ")";
+  }
+
+  // ---- scene 4: copy or download ----
+  if (t >= S[3] && t < S[4]) {
+    const a = S[3];
+    rise($("s3h1"), P(t, a + 0.25, 0.5));
+    rise($("s3h2"), P(t, 18.3, 0.45));
+    rise($("s3sub"), P(t, 19.05, 0.4), 18);
+    const k = outCubic(P(t, a + 0.2, 0.7)), img = $("s3img");
+    img.style.opacity = k.toFixed(3); img.style.transform = "translateY(" + ((1-k)*40).toFixed(1) + "px) rotate(1.5deg)";
+    popIn($("s3ok"), P(t, 17.6, 0.45));
+    popIn($("s3file"), P(t, 19.15, 0.45));
+  }
+
+  // ---- scene 5: private ----
+  if (t >= S[4] && t < S[5]) {
+    const a = S[4];
+    rise($("s4h"), P(t, a + 0.25, 0.5));
+    [21.7, 22.25, 22.8].forEach((at, i) => rise($("p" + i), P(t, at - 0.08, 0.4), 22));
+    const k1 = outCubic(P(t, a + 0.3, 0.8)), d = $("shotD");
+    d.style.opacity = k1.toFixed(3); d.style.transform = "translateY(" + ((1-k1)*60).toFixed(1) + "px) rotate(-2deg)";
+  }
+
+  // ---- scene 6: free and pro ----
+  if (t >= S[5] && t < S[6]) {
+    const a = S[5];
+    rise($("s5h"), P(t, a + 0.2, 0.5));
+    rise($("tfree"), P(t, a + 0.3, 0.55), 40);
+    rise($("tpro"), P(t, 25.1, 0.55), 40);
+    FREE.forEach((_, i) => rise($("fi" + i), P(t, a + 0.6 + i * 0.12, 0.4), 16));
+    [26.0, 27.2, 28.15, 29.4].forEach((at, i) => rise($("pi" + i), P(t, at - 0.1, 0.4), 16));
+    rise($("pthumbs"), P(t, 26.2, 0.6), 20);
+    const pk = P(t, 30.45, 0.5), pulse = 1 + 0.03 * Math.sin((t - 31) * 3) * clamp((t - 31) * 2);
+    const pr = $("pprice"); pr.style.opacity = outCubic(pk * 2).toFixed(3); pr.style.transform = "scale(" + (lerp(.6, 1, back(pk)) * pulse).toFixed(4) + ")";
+  }
+
+  // ---- scene 7: logo and call to action ----
+  if (t >= S[6]) {
+    const a = S[6];
+    popIn($("s6logo"), P(t, a + 0.3, 0.6));
+    rise($("s6name"), P(t, a + 0.4, 0.55), 28);
+    rise($("s6tag"), P(t, 34.0, 0.5), 20);
+    const bk = P(t, 34.35, 0.5), pulse = 1 + 0.018 * Math.sin((t - 35) * 2.6) * clamp((t - 35) * 2);
+    const btn = $("s6btn"); btn.style.opacity = outCubic(bk * 2).toFixed(3);
+    btn.style.transform = "scale(" + (lerp(.8, 1, back(bk)) * pulse).toFixed(4) + ")";
+    rise($("s6url"), P(t, 35.6, 0.45), 14);
+  }
+});
+</script>
+</body>
+</html>

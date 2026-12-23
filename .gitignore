@@ -1,0 +1,14 @@
+node_modules
+.output
+.wxt
+.DS_Store
+e2e/.tmp
+e2e/.last.log
+
+# promo video: Python environment and intermediate renders (the finished video is in docs/assets)
+video/.venv
+video/out
+__pycache__
+*.pyc
+
+marketing/captures

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShotLift</title>
+    <link rel="icon" href="/icon/32.png" />
+  </head>
+  <body>
+    <header class="top">
+      <img src="/icon/48.png" alt="" width="28" height="28" />
+      <div class="brand-text">
+        <h1>ShotLift</h1>
+        <p>Screenshot beautifier</p>
+      </div>
+      <span id="status" class="pill" role="status" aria-live="polite"></span>
+      <div class="top-actions">
+        <label class="btn ghost file-btn">
+          <input type="file" id="file" accept="image/*" class="visually-hidden" />
+          <span>Open image</span>
+        </label>
+        <button type="button" id="remove" class="btn ghost" hidden>Remove</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="stage" id="stage">
+        <div id="empty" class="empty">
+          <div class="empty-card">
+            <span class="empty-glyph" aria-hidden="true"></span>
+            <h2 id="empty-title">Drop or paste an image</h2>
+            <p id="empty-text">
+              Drag a screenshot here, paste one from the clipboard, or open a file. Your image never leaves your computer.
+            </p>
+            <label class="btn primary file-btn">
+              <input type="file" id="file-empty" accept="image/*" class="visually-hidden" />
+              <span>Choose an image</span>
+            </label>
+            <p id="empty-notice" class="notice" hidden></p>
+          </div>
+        </div>
+        <figure id="preview" class="preview" hidden>
+          <div class="canvas-wrap">
+            <canvas id="canvas" role="img" aria-label="Preview of the framed screenshot"></canvas>
+          </div>
+          <figcaption id="meta"></figcaption>
+        </figure>
+        <div class="drop-hint" aria-hidden="true">Drop the image to use it</div>
+      </main>
+
+      <aside class="panel" aria-label="Controls">
+        <div class="panel-scroll">
+          <section class="group" aria-labelledby="bg-label">
+            <h2 class="section-label" id="bg-label">Background</h2>
+            <div id="swatches" class="swatches" role="group" aria-labelledby="bg-label"></div>
+            <div class="row custom-row">
+              <span class="row-label">Custom gradient <span class="pro-badge" data-pro-badge>Pro</span></span>
+              <div class="custom-controls">
+                <input type="color" id="custom-from" aria-label="Custom gradient start colour" data-pro-control />
+                <input type="color" id="custom-to" aria-label="Custom gradient end colour" data-pro-control />
+                <button type="button" id="custom-apply" class="swatch" aria-pressed="false" aria-label="Use the custom gradient"></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="group" aria-labelledby="shape-label">
+            <h2 class="section-label" id="shape-label">Layout</h2>
+            <label class="slider-row">
+              <span>Padding</span>
+              <output id="padding-out" for="padding"></output>
+              <input type="range" id="padding" min="0" max="20" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>Corner radius</span>
+              <output id="radius-out" for="radius"></output>
+              <input type="range" id="radius" min="0" max="40" step="1" />
+            </label>
+            <label class="slider-row">
+              <span>Shadow</span>
+              <output id="shadow-out" for="shadow"></output>
+              <input type="range" id="shadow" min="0" max="100" step="1" />
+            </label>
+          </section>
+
+          <section class="group" aria-labelledby="frame-label">
+            <h2 class="section-label" id="frame-label">Frame</h2>
+            <label class="switch-row">
+              <span>Browser frame</span>
+              <input type="checkbox" role="switch" id="frame" />
+            </label>
+            <fieldset class="segmented" id="frame-theme">
+              <legend class="visually-hidden">Frame colour</legend>
+              <label><input type="radio" name="frame-theme" value="light" /><span>Light</span></label>
+              <label><input type="radio" name="frame-theme" value="dark" /><span>Dark</span></label>
+            </fieldset>
+          </section>
+
+          <section class="group" aria-labelledby="ratio-label">
+            <h2 class="section-label" id="ratio-label">Canvas ratio</h2>
+            <fieldset class="segmented" id="ratio">
+              <legend class="visually-hidden">Canvas ratio</legend>
+            </fieldset>
+          </section>
+
+          <section class="group" aria-labelledby="presets-label">
+            <h2 class="section-label" id="presets-label">Saved presets <span class="pro-badge" data-pro-badge>Pro</span></h2>
+            <form id="preset-form" class="inline-form">
+              <label class="visually-hidden" for="preset-name">Preset name</label>
+              <input type="text" id="preset-name" maxlength="24" placeholder="Name these settings" autocomplete="off" data-pro-control />
+              <button type="submit" class="btn" data-pro-control>Save</button>
+            </form>
+            <ul id="presets" class="presets"></ul>
+          </section>
+
+          <section class="upgrade" id="upgrade" aria-labelledby="upgrade-title">
+            <div class="upgrade-head">
+              <h2 id="upgrade-title">ShotLift Pro</h2>
+              <span class="pro-badge solid">Pro</span>
+            </div>
+            <p id="upgrade-text" class="upgrade-text"></p>
+            <ul class="upgrade-list" id="upgrade-list">
+              <li>12 more backgrounds</li>
+              <li>Custom two-colour gradient</li>
+              <li>No watermark on exports</li>
+              <li>Saved presets</li>
+            </ul>
+            <a id="checkout" class="btn primary" target="_blank" rel="noopener noreferrer" hidden></a>
+            <form id="license-form" class="license" hidden>
+              <label for="license-key">Licence key</label>
+              <div class="inline-form">
+                <input type="text" id="license-key" autocomplete="off" spellcheck="false" placeholder="SHOT-..." />
+                <button type="submit" class="btn" id="license-submit">Activate</button>
+              </div>
+              <p class="hint-text">Key checked with Polar, the payment provider.</p>
+            </form>
+            <p id="license-message" class="license-message" role="status" aria-live="polite"></p>
+            <button type="button" id="deactivate" class="btn" hidden>Remove licence</button>
+          </section>
+        </div>
+
+        <div class="panel-foot">
+          <button type="button" id="copy" class="btn primary" disabled>Copy image</button>
+          <button type="button" id="download" class="btn" disabled>Download PNG</button>
+          <p class="foot-note"><span class="foot-private">Your screenshots never leave this browser.</span></p>
+        </div>
+      </aside>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShotLift – make every screenshot look finished</title>
+<meta name="description" content="ShotLift is a free Chrome extension that turns a plain screenshot into a clean, framed image in one click. Backgrounds, padding, rounded corners, shadow and a browser frame. Your screenshot never leaves your browser.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120d14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://png261.github.io/shotlift/">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShotLift">
+<meta property="og:title" content="ShotLift – make every screenshot look finished">
+<meta property="og:description" content="ShotLift is a free Chrome extension that turns a plain screenshot into a clean, framed image in one click. Backgrounds, padding, rounded corners, shadow and a browser frame. Your screenshot never leaves your browser.">
+<meta property="og:url" content="https://png261.github.io/shotlift/">
+<meta property="og:image" content="https://png261.github.io/shotlift/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShotLift: make every screenshot look finished.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShotLift – make every screenshot look finished">
+<meta name="twitter:description" content="ShotLift is a free Chrome extension that turns a plain screenshot into a clean, framed image in one click. Backgrounds, padding, rounded corners, shadow and a browser frame. Your screenshot never leaves your browser.">
+<meta name="twitter:image" content="https://png261.github.io/shotlift/assets/og.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><img src="assets/icon.svg" width="30" height="30" alt="">ShotLift</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://github.com/png261/shotlift">GitHub</a>
+    </nav>
+    <a class="btn btn-small" data-store-link href="#install"><span data-store-label>Add to Chrome</span></a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="eyebrow">Free Chrome extension · open source</p>
+      <h1>Make every screenshot <span class="grad">look finished.</span></h1>
+      <p class="lead">One click captures the tab and opens it in a small editor. Add a background, padding, rounded corners, a shadow and a browser frame, then copy or download. Nothing is uploaded.</p>
+      <div class="cta">
+        <a class="btn" data-store-link href="#install"><span data-store-label>Add to Chrome</span></a>
+        <a class="btn btn-ghost" href="#video">Watch the 38-second tour</a>
+      </div>
+      <p class="fine">Free to use. Optional Pro upgrade, $9 once. No account.</p>
+      <div class="hero-shot">
+      <picture>
+        <source srcset="assets/editor-dark.webp" media="(prefers-color-scheme: dark)">
+        <img class="shot" src="assets/editor-light.webp" width="1920" height="1200" alt="The ShotLift editor: a dashboard screenshot on a gradient background with a browser frame, next to the options panel.">
+      </picture>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="video">
+    <div class="wrap narrow center">
+      <h2>See it in 38 seconds</h2>
+      <p class="sub">From a raw screenshot to a framed image, with sound and captions.</p>
+      <video class="film" controls preload="metadata" playsinline poster="assets/poster.jpg" width="1920" height="1080">
+        <source src="assets/shotlift-promo.mp4" type="video/mp4">
+        <a href="assets/shotlift-promo.mp4">Download the video</a>
+      </video>
+      <p class="fine"><a href="assets/shotlift-promo.srt">Captions file (.srt)</a></p>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="center narrow">
+        <h2>From plain to presentable</h2>
+        <p class="sub">The same screenshot, before and after one click and a few sliders.</p>
+      </div>
+      <div class="ba">
+        <figure class="ba-item">
+          <img class="raw" src="assets/before.webp" width="1200" height="750" alt="A plain, unframed screenshot of a dashboard." loading="lazy" decoding="async">
+          <figcaption><span class="tag">Before</span></figcaption>
+        </figure>
+        <figure class="ba-item">
+          <img class="shot" src="assets/after.webp" width="1400" height="983" alt="The same screenshot on a rose to orange gradient with padding, rounded corners, a shadow and a browser frame." loading="lazy" decoding="async">
+          <figcaption><span class="tag hot">After</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <h3>One click, or one shortcut</h3>
+          <p>Click the toolbar button or press <kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd>. ShotLift captures the visible part of the tab and opens the editor in the tab next to it.</p>
+          <p>You can also drop, paste or open any image, so it works for screenshots you already have.</p>
+        </div>
+        <div class="row-media">
+          <img class="shot" src="assets/code.webp" width="1200" height="843" alt="A code editor screenshot framed on a blue gradient with a dark browser frame." loading="lazy" decoding="async">
+        </div>
+      </div>
+
+      <div class="row flip">
+        <div class="row-text">
+          <h3>Every detail in one tidy panel</h3>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Background presets</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Padding, corner radius and shadow</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Browser frame, light or dark</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Canvas ratio: Auto, 16:9, 4:3 or 1:1</li>
+          </ul>
+          <p>Your last settings are remembered, so the next capture already looks the way you like it.</p>
+        </div>
+        <div class="row-media">
+          <div class="panel">
+          <picture>
+        <source srcset="assets/panel-dark.webp" media="(prefers-color-scheme: dark)">
+        <img src="assets/panel-light.webp" width="656" height="1150" alt="The options panel: background swatches, padding, corner radius and shadow sliders, browser frame switch and canvas ratio." loading="lazy" decoding="async">
+      </picture>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="row-text">
+          <h3>Sized for where it is going</h3>
+          <p>Keep the screenshot's own shape, or fit it to 16:9 for slides, 4:3 for documents and 1:1 for social posts.</p>
+          <p>Copy the image straight to the clipboard or download a PNG. Exports keep the screenshot's full resolution.</p>
+        </div>
+        <div class="row-media ratios">
+          <figure><img class="shot" src="assets/ratio-wide.webp" width="900" height="506" alt="Export in 16:9." loading="lazy" decoding="async"><figcaption>16:9</figcaption></figure>
+          <figure><img class="shot" src="assets/ratio-auto.webp" width="900" height="619" alt="Export in the screenshot's own ratio." loading="lazy" decoding="async"><figcaption>Auto</figcaption></figure>
+          <figure><img class="shot" src="assets/ratio-square.webp" width="700" height="700" alt="Export in 1:1." loading="lazy" decoding="async"><figcaption>1:1</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <div class="center narrow">
+        <h2>Free to use. Pro when you want more.</h2>
+        <p class="sub">The free version is the whole editor. Pro is a one-time purchase, not a subscription.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <div class="plan-head"><h3>Free</h3><p class="price"><b>$0</b></p></div>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>One-click capture and shortcut</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 backgrounds</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Padding, corner radius, shadow</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Browser frame, light or dark</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4 canvas ratios</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Copy and download at full resolution</li>
+            <li class="muted"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Small "Made with ShotLift" mark on exports</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" data-store-link href="#install"><span data-store-label>Add to Chrome</span></a>
+        </div>
+        <div class="plan plan-pro">
+          <div class="plan-head"><h3><span class="grad">Pro</span></h3><p class="price"><b>$9</b> once</p></div>
+          <ul class="ticks">
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Free</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>12 more backgrounds</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Custom two-colour gradient</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Saved presets</li>
+            <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>No watermark on exports</li>
+          </ul>
+          <div class="pro-thumbs">
+            <img src="assets/pro-aurora.webp" width="900" height="632" alt="A Pro background: green to blue." loading="lazy" decoding="async">
+            <img src="assets/pro-dusk.webp" width="900" height="632" alt="A Pro background: deep purple." loading="lazy" decoding="async">
+            <img src="assets/pro-peach.webp" width="900" height="632" alt="A Pro background: soft peach." loading="lazy" decoding="async">
+          </div>
+          <a class="btn btn-block" href="https://buy.polar.sh/polar_cl_RKIGhBA4TylaavmnYJU3tjqJqOVynLtZ8WW0d2HpUCd" rel="noopener">Get Pro · $9 once</a>
+          <p class="fine">Sold through Polar. You receive a licence key; paste it into the editor and press Activate.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <div class="privacy">
+        <h2>Your screenshot never leaves your browser</h2>
+        <p class="sub">Capturing, framing and exporting all happen on your device. There is no account, no analytics and no advertising.</p>
+        <div class="facts">
+          <div><h3>Two permissions</h3><p><code>activeTab</code> to capture the tab when you click, and <code>storage</code> to remember your settings. ShotLift cannot read or change the pages you visit.</p></div>
+          <div><h3>One network request, only with Pro</h3><p>If you enter a licence key, ShotLift sends that key to Polar, the payment provider, to check it: when you press Activate, and at most once a day after that. No screenshot or page address is sent. Without a key it makes no network requests at all.</p></div>
+          <div><h3>Open source</h3><p>The code is on GitHub under the MIT licence, so you can read exactly what it does or build it yourself.</p></div>
+        </div>
+        <p><a class="link-light" href="privacy.html">Read the full privacy page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="wrap narrow">
+      <h2 class="center">Questions</h2>
+      <div class="faq">
+        <details><summary>Is my screenshot uploaded anywhere?</summary><p>No. The image is processed inside the browser and kept in the extension's local storage until you replace or remove it.</p></details>
+        <details><summary>Does it capture the whole page?</summary><p>No. It captures the visible part of the current tab, the same thing you see on screen. For anything else, drop, paste or open an image in the editor.</p></details>
+        <details><summary>Why does it say a page cannot be captured?</summary><p>Chrome does not let extensions capture its own pages (addresses starting with <code>chrome://</code>) or the Chrome Web Store. The editor still opens, and you can drop, paste or open an image instead.</p></details>
+        <details><summary>What size are the exported images?</summary><p>Exports keep the screenshot's full resolution, and the background is added around it. The editor shows the exact export size in pixels under the preview.</p></details>
+        <details><summary>How does Pro work?</summary><p>"Get Pro" opens Polar's checkout. After paying $9 once you receive a licence key that starts with <code>SHOT</code>. Paste it into the editor and press Activate. The key is checked with Polar then, and at most once a day afterwards. If the check cannot reach Polar, Pro keeps working.</p></details>
+        <details><summary>Can I change the keyboard shortcut?</summary><p>Yes. Open <code>chrome://extensions/shortcuts</code> in Chrome and set the shortcut you prefer. The default is Alt+Shift+S.</p></details>
+        <details><summary>Where do I report a problem?</summary><p>Open an issue at <a href="https://github.com/png261/shotlift/issues">github.com/png261/shotlift/issues</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="install">
+    <div class="wrap">
+      <div class="center narrow">
+        <h2>Install ShotLift</h2>
+        <p class="sub">Free on the Chrome Web Store, or build it yourself from the source.</p>
+      </div>
+      <div class="install">
+        <div class="card">
+          <h3>From the Chrome Web Store</h3>
+          <p>Works in Chrome and other Chromium browsers that install from the store.</p>
+          <a class="btn" data-store-link href="https://github.com/png261/shotlift"><span data-store-label>Add to Chrome</span></a>
+          <p class="fine">The listing is new. If the store page is not available yet, install from source.</p>
+        </div>
+        <div class="card">
+          <h3>From source</h3>
+          <pre><code>git clone https://github.com/png261/shotlift.git
+cd shotlift
+pnpm install
+pnpm build</code></pre>
+          <p class="fine">Then open <code>chrome://extensions</code>, turn on Developer mode, choose "Load unpacked" and pick <code>.output/chrome-mv3</code>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" width="26" height="26" alt="">ShotLift</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/png261/shotlift">Source</a>
+      <a href="https://github.com/png261/shotlift/issues">Support</a>
+      <a href="https://github.com/png261/shotlift/blob/main/LICENSE">MIT licence</a>
+    </nav>
+    <p class="fine">Chrome and the Chrome Web Store are trademarks of Google LLC. ShotLift is an independent open-source project.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

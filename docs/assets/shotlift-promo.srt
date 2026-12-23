@@ -1,0 +1,59 @@
+1
+00:00:00,400 --> 00:00:02,347
+Raw screenshots look unfinished.
+
+2
+00:00:02,387 --> 00:00:04,370
+Hard edges, no breathing room.
+
+3
+00:00:05,100 --> 00:00:07,185
+ShotLift fixes that in one click.
+
+4
+00:00:07,225 --> 00:00:10,350
+It captures the tab and opens it, ready to frame.
+
+5
+00:00:11,100 --> 00:00:12,323
+Pick a background.
+
+6
+00:00:12,363 --> 00:00:14,285
+Add padding, rounded corners,
+
+7
+00:00:14,325 --> 00:00:16,420
+a shadow, even a browser frame.
+
+8
+00:00:17,200 --> 00:00:20,280
+Then copy it, or download it at full resolution.
+
+9
+00:00:21,100 --> 00:00:23,250
+Your screenshot never leaves your browser.
+
+10
+00:00:24,300 --> 00:00:25,247
+It's free.
+
+11
+00:00:25,287 --> 00:00:28,085
+Pro adds more backgrounds, custom gradients,
+
+12
+00:00:28,125 --> 00:00:30,335
+saved presets, and no watermark,
+
+13
+00:00:30,375 --> 00:00:32,190
+for nine dollars, once.
+
+14
+00:00:33,300 --> 00:00:34,297
+ShotLift.
+
+15
+00:00:34,337 --> 00:00:36,050
+Free on the Chrome Web Store.

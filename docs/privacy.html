@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ShotLift privacy</title>
+<meta name="description" content="ShotLift does not collect, sell or share user data. What stays on your device, and the one network request it can make.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff8f4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#120d14" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://png261.github.io/shotlift/privacy.html">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ShotLift">
+<meta property="og:title" content="ShotLift privacy">
+<meta property="og:description" content="ShotLift does not collect, sell or share user data. What stays on your device, and the one network request it can make.">
+<meta property="og:url" content="https://png261.github.io/shotlift/privacy.html">
+<meta property="og:image" content="https://png261.github.io/shotlift/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ShotLift: make every screenshot look finished.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ShotLift privacy">
+<meta name="twitter:description" content="ShotLift does not collect, sell or share user data. What stays on your device, and the one network request it can make.">
+<meta name="twitter:image" content="https://png261.github.io/shotlift/assets/og.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" width="30" height="30" alt="">ShotLift</a>
+    <nav class="nav-links" aria-label="Sections">
+      <a href="index.html#features">Features</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a href="index.html#privacy">Privacy</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="https://github.com/png261/shotlift">GitHub</a>
+    </nav>
+    <a class="btn btn-small" data-store-link href="index.html#install"><span data-store-label>Add to Chrome</span></a>
+  </div>
+</header>
+
+<main id="main" class="doc">
+  <div class="wrap narrow">
+    <p class="eyebrow">Privacy</p>
+    <h1>ShotLift privacy</h1>
+    <p class="lead">ShotLift does not collect, sell or share user data. There is no account, no analytics and no advertising.</p>
+
+    <h2>What stays on your device</h2>
+    <ul>
+      <li><strong>Your screenshot.</strong> The image you capture, drop, paste or open is processed inside the browser and kept in the extension's local storage (IndexedDB) so it survives a reload. It is replaced by the next image and deleted when you press "Remove". It is never uploaded.</li>
+      <li><strong>Your editor settings</strong> (background, padding, corner radius, shadow, frame, ratio) and, with Pro, your saved presets. These are stored with Chrome's <code>storage.sync</code>, which Chrome may sync between your own signed-in browsers.</li>
+      <li><strong>Your licence key</strong>, if you activate Pro, together with a "valid" flag and the time it was last checked. Also stored with <code>storage.sync</code>.</li>
+    </ul>
+
+    <h2>What is sent over the network, and when</h2>
+    <p>ShotLift makes exactly one kind of network request: a licence check with Polar (polar.sh), the payment provider that sells ShotLift Pro.</p>
+    <ul>
+      <li><strong>When:</strong> when you press "Activate" with a licence key, and afterwards at most once a day when you open the editor while a licence is stored. If you never enter a licence key, ShotLift makes no network requests at all.</li>
+      <li><strong>What:</strong> the licence key, plus two public identifiers that say which product the key is for. Nothing else: no screenshot, no page address, no settings, no identifier of you or your device beyond what any web request reveals to the server it contacts (such as your IP address).</li>
+      <li><strong>Where:</strong> <code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code></li>
+    </ul>
+    <p>Buying Pro happens on Polar's own checkout page, in a normal browser tab, under <a href="https://polar.sh/legal/privacy-policy" rel="noopener">Polar's privacy policy</a>. ShotLift never sees your payment details.</p>
+
+    <h2>Permissions</h2>
+    <ul>
+      <li><code>activeTab</code>: capture the visible part of the current tab when you click the toolbar button or press the shortcut.</li>
+      <li><code>storage</code>: save the settings, presets and licence described above.</li>
+    </ul>
+    <p>No host permissions are requested. ShotLift cannot read or change the pages you visit.</p>
+
+    <h2>Removing your data</h2>
+    <p>"Remove" deletes the stored image. "Remove licence" deletes the stored key. Uninstalling the extension deletes everything it stored locally.</p>
+
+    <h2>This website</h2>
+    <p>This site is a static page hosted on GitHub Pages. It loads no analytics, no trackers and no third-party scripts or fonts. GitHub, as the host, may log requests as described in its own privacy statement.</p>
+
+    <h2>Contact</h2>
+    <p>Questions about privacy: open an issue at <a href="https://github.com/png261/shotlift/issues">https://github.com/png261/shotlift/issues</a>.</p>
+    <p class="fine">Last updated 23 December 2026.</p>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="brand" href="index.html"><img src="assets/icon.svg" width="26" height="26" alt="">ShotLift</a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="privacy.html">Privacy</a>
+      <a href="https://github.com/png261/shotlift">Source</a>
+      <a href="https://github.com/png261/shotlift/issues">Support</a>
+      <a href="https://github.com/png261/shotlift/blob/main/LICENSE">MIT licence</a>
+    </nav>
+    <p class="fine">Chrome and the Chrome Web Store are trademarks of Google LLC. ShotLift is an independent open-source project.</p>
+  </div>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>

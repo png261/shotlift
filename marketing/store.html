@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShotLift store images</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { background: #777; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif; -webkit-font-smoothing: antialiased; color: #2a1420; }
+  .frame { position: relative; overflow: hidden; margin-bottom: 20px; }
+  .f1280 { width: 1280px; height: 800px; }
+  .light { background: radial-gradient(90% 120% at 0% 0%, #ffe9ee 0%, transparent 60%), radial-gradient(90% 120% at 100% 100%, #ffe6d1 0%, transparent 60%), #fff6f1; }
+  .dark { background: radial-gradient(80% 110% at 0% 0%, #3a1526 0%, transparent 60%), radial-gradient(80% 110% at 100% 100%, #3b1d0d 0%, transparent 60%), #120d14; color: #fff; }
+  .brandbg { background: radial-gradient(120% 140% at 100% 0%, rgba(255,255,255,.22), transparent 55%), linear-gradient(135deg, #f43f5e 0%, #f65a3c 55%, #f97316 100%); color: #fff; }
+  .abs { position: absolute; }
+  .brand { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+  .logo { width: 46px; height: 46px; display: block; }
+  .logo svg { display: block; width: 100%; height: 100%; }
+  h1 { font-size: 54px; line-height: 1.06; letter-spacing: -0.035em; font-weight: 750; }
+  .center { text-align: center; left: 0; width: 100%; }
+  .sub { font-size: 21px; line-height: 1.45; color: #6b4a55; font-weight: 450; }
+  .dark .sub { color: #d6bcc4; }
+  .brandbg .sub { color: rgba(255,255,255,.92); }
+  .grad { background: linear-gradient(135deg, #f43f5e, #f97316); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .checks { list-style: none; padding: 0; display: grid; gap: 12px; font-size: 19px; font-weight: 550; }
+  .checks li { display: flex; align-items: center; gap: 12px; }
+  .checks li::before { content: ''; width: 22px; height: 22px; border-radius: 50%; flex: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Cpath d='M6.2 11.4l3.2 3.2 6.4-7' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"), linear-gradient(135deg, #f43f5e, #f97316); }
+  img { display: block; }
+  .shot { border-radius: 14px; box-shadow: 0 2px 6px rgba(60, 20, 30, .10), 0 34px 80px -20px rgba(90, 30, 40, .38); }
+  .ui { border-radius: 14px 14px 0 0; box-shadow: 0 0 0 1px rgba(60,20,30,.08), 0 30px 80px -10px rgba(90, 30, 40, .35); }
+  .dark .ui { box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 30px 90px -10px rgba(0,0,0,.9); }
+  .tag { display: inline-flex; align-items: center; height: 30px; padding: 0 12px; border-radius: 999px; font-size: 13.5px; font-weight: 650; letter-spacing: .02em; background: #fff; color: #6b4a55; box-shadow: 0 0 0 1px rgba(60,20,30,.10), 0 6px 14px -6px rgba(60,20,30,.25); }
+  .tag.hot { color: #fff; background: linear-gradient(135deg, #f43f5e, #f97316); box-shadow: 0 8px 18px -6px rgba(244,63,94,.55); }
+  .crop { overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px rgba(60,20,30,.08), 0 30px 70px -18px rgba(90,30,40,.35); }
+  .cap { font-size: 13.5px; font-weight: 650; color: #8a6672; text-align: center; margin-top: 10px; letter-spacing: .01em; }
+  .price { display: inline-flex; align-items: baseline; gap: 10px; font-size: 21px; font-weight: 600; color: #6b4a55; }
+  .price b { font-size: 54px; letter-spacing: -0.03em; color: #2a1420; }
+</style>
+</head>
+<body>
+
+<!-- 1 · the result -->
+<div class="frame f1280 light" id="screenshot-1-result">
+  <div class="abs" style="left:84px;top:150px;"><div class="brand"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#g0)"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34 52V42a8 8 0 0 1 8-8h10"/><path d="M76 34h10a8 8 0 0 1 8 8v10"/><path d="M94 76v10a8 8 0 0 1-8 8H76"/><path d="M52 94H42a8 8 0 0 1-8-8V76"/></g><rect x="51" y="51" width="26" height="26" rx="7" fill="#fff"/></svg></span>ShotLift</div></div>
+  <h1 class="abs" style="left:84px;top:232px;width:520px;">Plain screenshot in. <span class="grad">Share-ready image out.</span></h1>
+  <p class="abs sub" style="left:84px;top:432px;width:470px;">One click captures the tab. Add a background, padding, rounded corners and a browser frame, then copy or download.</p>
+  <ul class="abs checks" style="left:84px;top:568px;">
+    <li>Your screenshot never leaves your browser</li>
+    <li>Exports at full resolution</li>
+    <li>Free, with an optional Pro upgrade</li>
+  </ul>
+  <img class="abs shot" src="captures/export-sunrise.png" style="left:640px;top:236px;width:580px;height:407px;">
+  <img class="abs shot" src="captures/source-app.png" style="left:600px;top:116px;width:272px;height:170px;border-radius:4px;">
+  <span class="abs tag" style="left:612px;top:100px;">Before</span>
+  <span class="abs tag hot" style="left:1128px;top:220px;">After</span>
+</div>
+
+<!-- 2 · the editor, light -->
+<div class="frame f1280 light" id="screenshot-2-editor-light">
+  <h1 class="abs center" style="top:64px;font-size:48px;">One click captures the tab. <span class="grad">Then make it yours.</span></h1>
+  <p class="abs sub center" style="top:134px;">The editor opens next to your page, with a live preview of the finished image.</p>
+  <img class="abs ui" src="captures/editor-light.png" style="left:120px;top:204px;width:1040px;height:650px;">
+</div>
+
+<!-- 3 · the options -->
+<div class="frame f1280 light" id="screenshot-3-options">
+  <div class="abs" style="left:84px;top:170px;"><div class="brand"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#g1)"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34 52V42a8 8 0 0 1 8-8h10"/><path d="M76 34h10a8 8 0 0 1 8 8v10"/><path d="M94 76v10a8 8 0 0 1-8 8H76"/><path d="M52 94H42a8 8 0 0 1-8-8V76"/></g><rect x="51" y="51" width="26" height="26" rx="7" fill="#fff"/></svg></span>ShotLift</div></div>
+  <h1 class="abs" style="left:84px;top:252px;width:400px;font-size:50px;">Every detail, <span class="grad">one tidy panel.</span></h1>
+  <p class="abs sub" style="left:84px;top:392px;width:380px;">Background, padding, corner radius, shadow, an optional browser frame, and four canvas ratios.</p>
+  <p class="abs sub" style="left:84px;top:548px;width:380px;font-size:17px;">Your last settings are remembered for next time.</p>
+  <div class="abs crop" style="left:520px;top:86px;width:361px;height:628px;"><img src="captures/panel-free-light.png" style="width:361px;margin-top:-6px;"></div>
+  <div class="abs" style="left:938px;top:92px;width:262px;">
+    <img class="shot" src="captures/export-mist.png" style="width:262px;height:179px;border-radius:8px;"><div class="cap">Auto</div>
+    <img class="shot" src="captures/export-sunrise-wide.png" style="width:262px;height:147px;border-radius:8px;margin-top:20px;"><div class="cap">16:9</div>
+    <img class="shot" src="captures/export-ink-square.png" style="width:190px;height:190px;border-radius:8px;margin:20px auto 0;"><div class="cap">1:1</div>
+  </div>
+</div>
+
+<!-- 4 · the editor, dark -->
+<div class="frame f1280 dark" id="screenshot-4-editor-dark">
+  <h1 class="abs center" style="top:64px;font-size:48px;">At home in <span class="grad">dark mode.</span></h1>
+  <p class="abs sub center" style="top:134px;">ShotLift follows your system theme. The browser frame comes in light and dark too.</p>
+  <img class="abs ui" src="captures/editor-dark.png" style="left:120px;top:204px;width:1040px;height:650px;">
+</div>
+
+<!-- 5 · Pro -->
+<div class="frame f1280 light" id="screenshot-5-pro">
+  <div class="abs" style="left:84px;top:62px;"><div class="brand"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="8" y="8" width="112" height="112" rx="26" fill="url(#g2)"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34 52V42a8 8 0 0 1 8-8h10"/><path d="M76 34h10a8 8 0 0 1 8 8v10"/><path d="M94 76v10a8 8 0 0 1-8 8H76"/><path d="M52 94H42a8 8 0 0 1-8-8V76"/></g><rect x="51" y="51" width="26" height="26" rx="7" fill="#fff"/></svg></span>ShotLift</div></div>
+  <h1 class="abs" style="left:84px;top:132px;width:470px;font-size:50px;">Free to use. <span class="grad">Pro when you want more.</span></h1>
+  <div class="abs price" style="left:84px;top:270px;"><b>$9</b> once. No subscription.</div>
+<div class="abs crop" style="left:84px;top:356px;width:380px;"><img src="captures/upgrade-light.png" style="width:380px;"></div>
+  <img class="abs shot" src="captures/export-pro-dusk.png" style="left:770px;top:92px;width:430px;height:302px;border-radius:10px;transform:rotate(3deg);">
+  <img class="abs shot" src="captures/export-pro-peach.png" style="left:800px;top:412px;width:420px;height:295px;border-radius:10px;transform:rotate(-2.5deg);">
+  <img class="abs shot" src="captures/export-pro-aurora.png" style="left:590px;top:232px;width:470px;height:330px;border-radius:10px;transform:rotate(-1.5deg);">
+</div>
+
+<!-- small promo tile -->
+<div class="frame brandbg" id="promo-small-440x280" style="width:440px;height:280px;">
+  <div class="abs" style="left:30px;top:34px;display:flex;align-items:center;gap:12px;font-size:25px;font-weight:750;letter-spacing:-0.02em;"><span class="logo" style="width:44px;height:44px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="8" y="8" width="112" height="112" rx="26" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.45)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34 52V42a8 8 0 0 1 8-8h10"/><path d="M76 34h10a8 8 0 0 1 8 8v10"/><path d="M94 76v10a8 8 0 0 1-8 8H76"/><path d="M52 94H42a8 8 0 0 1-8-8V76"/></g><rect x="51" y="51" width="26" height="26" rx="7" fill="#fff"/></svg></span>ShotLift</div>
+  <div class="abs" style="left:30px;top:104px;width:226px;font-size:25px;line-height:1.1;font-weight:750;letter-spacing:-0.03em;">Make every screenshot look finished.</div>
+  <img class="abs" src="captures/export-ocean-code.png" style="left:262px;top:84px;width:260px;height:183px;border-radius:8px;box-shadow:0 20px 40px -10px rgba(90,20,10,.55), 0 0 0 1px rgba(255,255,255,.25);transform:rotate(-4deg);">
+</div>
+
+<!-- marquee -->
+<div class="frame brandbg" id="promo-marquee-1400x560" style="width:1400px;height:560px;">
+  <div class="abs" style="left:96px;top:92px;display:flex;align-items:center;gap:18px;font-size:36px;font-weight:750;letter-spacing:-0.02em;"><span class="logo" style="width:62px;height:62px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="8" y="8" width="112" height="112" rx="26" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.45)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34 52V42a8 8 0 0 1 8-8h10"/><path d="M76 34h10a8 8 0 0 1 8 8v10"/><path d="M94 76v10a8 8 0 0 1-8 8H76"/><path d="M52 94H42a8 8 0 0 1-8-8V76"/></g><rect x="51" y="51" width="26" height="26" rx="7" fill="#fff"/></svg></span>ShotLift</div>
+  <div class="abs" style="left:96px;top:184px;width:600px;font-size:60px;line-height:1.04;font-weight:760;letter-spacing:-0.038em;">Make every screenshot look finished.</div>
+  <p class="abs sub" style="left:96px;top:344px;font-size:23px;">Backgrounds · Padding · Corners · Shadow · Frame</p>
+  <img class="abs" src="captures/export-pro-dusk.png" style="left:900px;top:60px;width:500px;height:351px;border-radius:12px;box-shadow:0 40px 80px -20px rgba(90,20,10,.6), 0 0 0 1.5px rgba(255,255,255,.28);transform:rotate(4deg);">
+  <img class="abs" src="captures/export-mist.png" style="left:760px;top:170px;width:560px;height:383px;border-radius:12px;box-shadow:0 40px 80px -20px rgba(90,20,10,.6), 0 0 0 1.5px rgba(255,255,255,.4);transform:rotate(-3deg);">
+</div>
+
+<!-- Open Graph image for the site -->
+<div class="frame brandbg" id="og" style="width:1200px;height:630px;">
+  <div class="abs" style="left:80px;top:130px;display:flex;align-items:center;gap:18px;font-size:36px;font-weight:750;letter-spacing:-0.02em;"><span class="logo" style="width:62px;height:62px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect x="8" y="8" width="112" height="112" rx="26" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.45)" stroke-width="2"/><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"><path d="M34 52V42a8 8 0 0 1 8-8h10"/><path d="M76 34h10a8 8 0 0 1 8 8v10"/><path d="M94 76v10a8 8 0 0 1-8 8H76"/><path d="M52 94H42a8 8 0 0 1-8-8V76"/></g><rect x="51" y="51" width="26" height="26" rx="7" fill="#fff"/></svg></span>ShotLift</div>
+  <div class="abs" style="left:80px;top:232px;width:560px;font-size:62px;line-height:1.04;font-weight:760;letter-spacing:-0.038em;">Make every screenshot look finished.</div>
+  <p class="abs sub" style="left:80px;top:446px;font-size:24px;">A free Chrome extension. One click.</p>
+  <img class="abs" src="captures/export-mist.png" style="left:660px;top:150px;width:600px;height:410px;border-radius:12px;box-shadow:0 40px 80px -20px rgba(90,20,10,.6), 0 0 0 1.5px rgba(255,255,255,.4);transform:rotate(-3deg);">
+</div>
+</body>
+</html>
